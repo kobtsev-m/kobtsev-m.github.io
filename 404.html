@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Not found</title>
 <script>
-  var p = location.pathname;
-  if (/^\/Portfolio(\/|$)/.test(p)) location.replace("/portfolio" + p.slice(10) + location.search + location.hash);
+  // Repos were renamed to lowercase; send old capitalised paths to the new ones.
+  var m = location.pathname.match(/^\/(Portfolio|Video-Framing|Emotion-Analyzer)(\/.*)?$/);
+  if (m) location.replace("/" + m[1].toLowerCase() + (m[2] || "/") + location.search + location.hash);
 </script>
 </head><body><p>Not found. <a href="/portfolio/">Portfolio</a></p></body></html>
